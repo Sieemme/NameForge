@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitch Name Generator & Checker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="blob purple-blob"></div>
+        <div class="blob pink-blob"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2L2 6V20H8V24H12L16 20H22V2H4ZM20 18H15L11 22V18H6V4H20V18ZM15 7H17V13H15V7ZM10 7H12V13H10V7Z" fill="currentColor"/>
+                </svg>
+                <h1>NameForge</h1>
+            </div>
+            <p class="subtitle">Find your perfect, available Twitch username.</p>
+        </header>
+
+        <main>
+            <div class="glass-card config-panel">
+                <div class="input-group">
+                    <label for="baseName">Base Gamertag</label>
+                    <input type="text" id="baseName" placeholder="e.g. ninja, shroud" autocomplete="off" spellcheck="false">
+                </div>
+
+                <div class="settings-grid">
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="optDoubleLetters">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Double Letters (e.g. m -> mm)</span>
+                    </label>
+                    
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="optSwaps">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Character Swaps (i -> y/l, s -> z)</span>
+                    </label>
+
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="optLeetspeak">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Leetspeak (e -> 3, a -> 4)</span>
+                    </label>
+
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="optPrefixSuffix">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Standard Prefixes/Suffixes (TV)</span>
+                    </label>
+                    
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="optNumbers">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Numbers (99, 69, 1)</span>
+                    </label>
+
+                    <!-- Subtle & Highly Similar Options -->
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="optXBorders">
+                        <span class="checkmark"></span>
+                        <span class="label-text">X/Z Borders (xName, Namez)</span>
+                    </label>
+                    
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="optUnderscores">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Subtle Underscores (_Name_)</span>
+                    </label>
+
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="optStretch">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Stretch Ends (Nameee)</span>
+                    </label>
+
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="optPhonetic">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Phonetic (f -> ph, c -> k)</span>
+                    </label>
+                    
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="optShortPrefix">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Short Pronouns (Im, Its, Mr)</span>
+                    </label>
+
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="optAllCaps">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Display in ALL CAPS</span>
+                    </label>
+                </div>
+
+                <button id="generateBtn" class="primary-btn">Generate & Check Availability</button>
+            </div>
+
+            <div id="progressContainer" class="progress-container hidden">
+                <div class="progress-bar-wrapper">
+                    <div id="progressBar" class="progress-bar"></div>
+                </div>
+                <p id="progressText" class="progress-text">Checking 0 / 0</p>
+            </div>
+
+            <div class="results-section">
+                <div class="results-header">
+                    <h2>Available Names</h2>
+                    <span id="resultsCount" class="badge">0</span>
+                </div>
+                
+                <div id="resultsGrid" class="results-grid">
+                    <!-- Results will be injected here -->
+                    <div class="empty-state">Enter a gamertag above to start searching.</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
